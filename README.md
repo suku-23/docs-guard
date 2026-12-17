@@ -47,7 +47,7 @@ $ echo "The commit guard is in .githooks and scripts. Settings: agent-kit.config
 $ git add NOTES.md
 $ git commit -m "Add the commit guard"
 [main (root-commit) d6e9062] Add the commit guard
- 6 files changed, 343 insertions(+)
+ 6 files changed, 325 insertions(+)
 ```
 
 **3. Change code only.** Refused. Then give a real reason, and it is allowed:
