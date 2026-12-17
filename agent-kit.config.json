@@ -1,0 +1,16 @@
+{
+  "_about": "Settings for the commit guard. Paths are written from the repository root. In a pattern, * stays inside one folder, ** crosses folders, and a pattern ending in / means everything under that folder. Delete any key to get its default back.",
+
+  "docsGuard": {
+    "_about": "A commit that changes a product file must also change a doc, or carry a line 'Docs: none - <reason>'. A file that matches docs is never product. A file that matches ignore is neither.",
+    "product": ["**"],
+    "docs": ["*.md", "docs/"],
+    "ignore": [".gitignore", ".gitattributes", ".editorconfig", "LICENSE*"],
+    "reasonMinChars": 15
+  },
+
+  "sizeCeilings": {
+    "_about": "File name and the most bytes it may hold. The commit hook refuses a commit that leaves one of these over its ceiling.",
+    "CLAUDE.md": 60000
+  }
+}

@@ -1,0 +1,13 @@
+#!/bin/sh
+# Agent Team Kit: commit-msg hook.
+#   1. A commit that changes the product also changes a doc, or its message
+#      says why not:  Docs: none - <reason>
+#   2. A commit may not leave an always-read file (CLAUDE.md) over its size ceiling.
+# Settings: agent-kit.config.json. Wired by: git config core.hooksPath .githooks
+root=$(git rev-parse --show-toplevel) || exit 1
+if ! command -v node >/dev/null 2>&1; then
+  echo "COMMIT REFUSED: the commit guard needs Node.js (node was not found on PATH)." >&2
+  exit 1
+fi
+node "$root/scripts/guard-docs-commit.mjs" "$1" || exit 1
+node "$root/scripts/doc-size-ceiling.mjs" --staged || exit 1
